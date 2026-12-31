@@ -260,7 +260,7 @@ let data;
 try{data=JSON.parse(localStorage.getItem(KEY))||{habits:[],logs:{}}}catch(e){data={habits:[],logs:{}}}
 if(!Array.isArray(data.habits))data.habits=[];
 if(!data.logs||typeof data.logs!=='object')data.logs={};
-let editing=null,selectedHabit=null;let calendarMonth=new Date();calendarMonth.setDate(1);let selectedCalendarHabit='';
+let editing=null,selectedHabit=null,expandedHabit=null;let calendarMonth=new Date();calendarMonth.setDate(1);let selectedCalendarHabit='';
 const $=id=>document.getElementById(id);
 function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function shiftDate(date,n){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -304,10 +304,10 @@ function update(h){
  else{let n=prompt('¿Cuánto registraste? ('+h.unit+')',old);if(n===null)return;if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<0){alert('Introduce una cantidad válida.');return}data.logs[today()]={...data.logs[today()],[h.id]:Number(n)}}
  save();
 }
-function row(h,date=today(),actions=false,showStreak=true){
+function row(h,date=today(),actions=false,showStreak=true,clickToToggle=false){
  let done=complete(h,date),s=streak(h),v=value(h,date);
  let control=h.type==='yesno'?`<button class="done ${done?'checked':''}" aria-label="Marcar ${escapeHTML(h.name)}" onclick="event.stopPropagation();update(data.habits.find(x=>x.id==='${h.id}'))">${done?'✓':''}</button>`:`<button class="secondary" onclick="event.stopPropagation();update(data.habits.find(x=>x.id==='${h.id}'))">${escapeHTML(v)} / ${escapeHTML(h.goal)} ${escapeHTML(h.unit)}</button>`;
- return `<div class="habit"><div class="habit-main" onclick="openDetail('${h.id}')"><div class="hicon">${icon(h)}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>${escapeHTML(h.category)} · ${h.type==='yesno'?'Sí / No':escapeHTML(h.goal+' '+h.unit)}</small>${actions?`<div class="subtle" style="color:#ffad55;margin-top:8px">Mejor racha: ${s.best} ${s.best===1?'día':'días'}</div>`:''}</div></div>${showStreak?`<div class="streak" title="Racha actual">🔥 ${s.current}</div>`:''}${control}</div>`;
+ return `<div class="habit"><div class="habit-main" onclick="${clickToToggle?`toggleHabitActions('${h.id}')`:`openDetail('${h.id}')`}"><div class="hicon">${icon(h)}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>${escapeHTML(h.category)} · ${h.type==='yesno'?'Sí / No':escapeHTML(h.goal+' '+h.unit)}</small>${actions?`<div class="subtle" style="color:#ffad55;margin-top:8px">Mejor racha: ${s.best} ${s.best===1?'día':'días'}</div>`:''}</div></div>${showStreak?`<div class="streak" title="Racha actual">🔥 ${s.current}</div>`:''}${control}</div>`;
 }
 function toggleHabitActions(id){expandedHabit=expandedHabit===id?null:id;render()}
 function statsFor(h){
@@ -365,7 +365,7 @@ function render(){
  let hs=data.habits.filter(h=>h.active!==false&&scheduled(h)),done=hs.filter(h=>complete(h)).length,pct=hs.length?Math.round(done/hs.length*100):0;
  $('percent').textContent=pct+'%';$('bar').style.width=pct+'%';$('summary').textContent=hs.length?done+' de '+hs.length+' hábitos completados':'No tienes hábitos programados para hoy.';
  $('todayList').innerHTML=hs.length?hs.map(h=>row(h)).join(''):'<div class="empty">Aún no hay hábitos para hoy.<br>¡Comienza agregando el primero!</div>';
- $('allList').innerHTML=data.habits.length?data.habits.map(h=>`<div class="glass card habit-card-open"><div onclick="toggleHabitActions('${h.id}')">${row(h,today(),false,false)}</div>${expandedHabit===h.id?`<div class="actions habit-actions"><button class="secondary" onclick="openForm('${h.id}')">Editar</button><button class="secondary" onclick="removeHabit('${h.id}')">Eliminar</button></div>`:''}</div>`).join(''):'<div class="empty">Tus hábitos aparecerán aquí.</div>';
+ $('allList').innerHTML=data.habits.length?data.habits.map(h=>`<div class="glass card habit-card-open">${row(h,today(),false,false,true)}${expandedHabit===h.id?`<div class="actions habit-actions"><button class="secondary" onclick="openForm('${h.id}')">Editar</button><button class="secondary" onclick="removeHabit('${h.id}')">Eliminar</button></div>`:''}</div>`).join(''):'<div class="empty">Tus hábitos aparecerán aquí.</div>';
  $('total').textContent=data.habits.filter(h=>h.active!==false).length;$('completed').textContent=done;$('rate').textContent=pct+'%';$('records').textContent=Object.values(data.logs).reduce((n,l)=>n+Object.values(l).filter(Boolean).length,0);
  $('streakList').innerHTML=data.habits.length?data.habits.map(h=>{let s=streak(h);return `<div class="habit"><div class="habit-main" onclick="openDetail('${h.id}')"><div class="hicon">${icon(h)}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>Mejor racha: ${s.best} ${s.best===1?'día':'días'}</small></div></div><div class="streak">🔥 ${s.current}</div></div>`}).join(''):'<p class="muted">Todavía no tienes hábitos.</p>';
  $('habitStats').innerHTML=data.habits.length?data.habits.map(h=>{let st=statsFor(h),s=streak(h);return `<div class="glass habit-stat"><div class="detail-top"><div class="hicon">${icon(h)}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>${escapeHTML(h.category)}</small></div><div class="streak">🔥 ${s.current}</div></div><div class="metric-line"><span class="muted">Cumplimiento</span><strong>${st.rate}%</strong></div><div class="metric-line"><span class="muted">Días completados</span><strong>${st.done} / ${st.total}</strong></div><div class="metric-line"><span class="muted">Mejor racha</span><strong>${s.best} ${s.best===1?'día':'días'}</strong></div><div class="progress"><span style="width:${st.rate}%;background:linear-gradient(90deg,#d91e47,#ff8190)"></span></div><button class="secondary" onclick="openDetail('${h.id}')">Ver detalle</button></div>`}).join(''):'<p class="muted">Todavía no tienes hábitos.</p>';
@@ -376,3 +376,5 @@ renderHistory();
 let label=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(new Date());$('today').textContent=label.charAt(0).toUpperCase()+label.slice(1);
 render();
 </script>
+</body>
+</html>
