@@ -185,6 +185,11 @@ body:after{background:radial-gradient(circle,rgba(25,185,205,.09),transparent 70
 .glass:before{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.018) 45%,transparent);height:48%}
 nav{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025) 48%,rgba(73,171,218,.035)),rgba(5,8,13,.22)!important;border:1px solid rgba(225,241,255,.22);border-top-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 16px 42px rgba(0,0,0,.52);-webkit-backdrop-filter:blur(42px) saturate(220%) brightness(1.16);backdrop-filter:blur(42px) saturate(220%) brightness(1.16)}
 nav button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.35)}
+nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch;gap:0;isolation:isolate}
+nav .nav-indicator{position:absolute;z-index:0;top:6px;bottom:6px;left:5px;width:calc((100% - 10px)/4);border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 55%,rgba(55,205,235,.13)),rgba(45,75,105,.20);border:1px solid rgba(225,245,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 14px rgba(30,160,210,.08);transform:translateX(var(--nav-index,0%));transition:transform .38s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+nav button{position:relative;z-index:1;width:100%;min-width:0;display:grid;justify-items:center;align-content:center;gap:5px;padding:8px 2px;transition:color .25s ease,transform .25s ease}
+nav button.active{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){nav .nav-indicator,nav button{transition:none}}
 .secondary,.hicon,.streak{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.018)),rgba(8,13,21,.23)!important;border-color:rgba(222,239,255,.18);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
 .primary{background:linear-gradient(135deg,#36CFE5,#2677C9);border-color:rgba(180,240,255,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 8px 24px rgba(25,139,195,.22)}
 .progress span{background:linear-gradient(90deg,#25BFD8,#4C91F5);box-shadow:0 0 13px rgba(53,207,235,.32)}
@@ -195,7 +200,10 @@ nav button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.35)}
 .calendar-day{min-height:42px;background:rgba(150,180,210,.075);border:1px solid rgba(190,215,240,.14);color:rgba(220,232,245,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
 .calendar-day.done{background:linear-gradient(145deg,#42E6F3 0%,#28BDEB 48%,#397BFA 100%);color:#041321;border-color:rgba(220,253,255,.88);box-shadow:0 0 0 1px rgba(64,220,245,.20),0 0 16px rgba(39,201,238,.48),inset 0 1px 0 rgba(255,255,255,.65);font-weight:800}
 .calendar-day.missed{background:rgba(255,174,92,.14);border-color:rgba(255,190,115,.42);color:#FFD19A}
-.calendar-day.rest{background:rgba(255,255,255,.045);border-color:rgba(190,210,230,.10);color:rgba(167,182,202,.58)}
+.calendar-day.rest{background:rgba(255,255,255,.045);border-color:rgba(190,210,230,.10);color:rgba(167,182,202,.72)}
+.calendar-day.before{opacity:1!important;color:rgba(220,232,245,.68)!important;background:rgba(150,180,210,.055);border-color:rgba(190,215,240,.12)}
+.calendar-day.future{color:rgba(220,232,245,.78)!important}
+.calendar-day.missed{color:#FFD19A!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,nav,.secondary,.hicon,.streak,input,select{background-color:rgba(12,16,24,.92)!important}}
 
 
@@ -211,6 +219,18 @@ nav button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.35)}
 .calendar-grid{gap:7px}
 .calendar-day{min-height:42px}
 @media(max-width:390px){.habit-stat{padding:17px 14px}.habit-stat .detail-top{gap:11px}.habit-stat .hicon{width:56px;height:56px;flex-basis:56px}.calendar-grid{gap:5px}.calendar-day{min-height:36px}}
+
+/* Barra inferior minimalista: solo el indicador Liquid Glass se desplaza */
+nav.nav-clean{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:isolate;overflow:visible;padding:6px 5px}
+nav.nav-clean:before,nav.nav-clean:after{display:none!important;content:none!important}
+nav.nav-clean .nav-indicator{top:5px;bottom:5px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.075) 55%,rgba(55,205,235,.16)),rgba(45,75,105,.23);border:1px solid rgba(225,245,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 18px rgba(30,160,210,.13);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%)}
+nav.nav-clean button{gap:6px;padding:9px 2px;color:#A7B0BF}
+nav.nav-clean button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s ease,filter .28s ease}
+nav.nav-clean button span{font-size:12px;line-height:1.2}
+nav.nav-clean button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.35)}
+nav.nav-clean button.active svg{transform:scale(1.08);filter:drop-shadow(0 0 5px rgba(67,221,242,.45))}
+@media(prefers-reduced-motion:reduce){nav.nav-clean button svg{transition:none}}
+
 </style>
 </head>
 <body>
@@ -260,11 +280,12 @@ nav button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.35)}
  </div>
 </section>
 
-<nav>
- <button class="active" data-tab="home" onclick="show('home')"><span>⌂</span>Inicio</button>
- <button data-tab="habits" onclick="show('habits')"><span>✓</span>Hábitos</button>
- <button data-tab="calendar" onclick="show('calendar')"><span>▦</span>Historial</button>
- <button data-tab="stats" onclick="show('stats')"><span>◷</span>Estadísticas</button>
+<nav class="nav-clean">
+ <div class="nav-indicator" aria-hidden="true"></div>
+ <button class="active" data-tab="home" onclick="show('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
+ <button data-tab="habits" onclick="show('habits')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Hábitos</span></button>
+ <button data-tab="calendar" onclick="show('calendar')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Historial</span></button>
+ <button data-tab="stats" onclick="show('stats')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-5M13 16V7M18 16v-9"/></svg><span>Estadísticas</span></button>
 </nav>
 
 <script>
@@ -293,7 +314,7 @@ function streak(h){
  for(let i=0;i<3700&&date<=today();i++,date=shiftDate(date,1)){if(scheduled(h,date)){if(complete(h,date)){run++;best=Math.max(best,run)}else run=0}}
  return {current,best};
 }
-function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));render()}
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');let tabs=[...document.querySelectorAll('nav button')];tabs.forEach(x=>x.classList.toggle('active',x.dataset.tab===id));let index=tabs.findIndex(x=>x.dataset.tab===id);if(index>=0)document.querySelector('nav').style.setProperty('--nav-index',(index*100)+'%');render()}
 function toggleQuantity(){$('quantityFields').style.display=$('type').value==='quantity'?'block':'none'}
 function openForm(id=null){
  editing=id;let h=data.habits.find(x=>x.id===id);
@@ -386,6 +407,7 @@ function render(){
 }
 function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='habitos-respaldo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 renderHistory();
+document.querySelector('nav').style.setProperty('--nav-index','0%');
 let label=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(new Date());$('today').textContent=label.charAt(0).toUpperCase()+label.slice(1);
 render();
 </script>
