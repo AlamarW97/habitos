@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Hábitos</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1e25;--blue:#5796ff;--muted:#9298a5;--line:#30343e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f6fa;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:env(safe-area-inset-top) 18px 100px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+h1{font-size:29px;margin:0;letter-spacing:-1px}
+small,.muted{color:var(--muted)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:13px 17px;font-weight:650}
+.secondary{background:#292d36;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0}
+.progress{height:9px;background:#343944;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;background:var(--blue);width:0;transition:.2s}
+.section{display:none}.section.active{display:block}
+.habit{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.habit:last-child{border:0}
+.hicon{width:43px;height:43px;background:#272e3b;border-radius:12px;display:grid;place-items:center;font-size:21px}
+.hinfo{flex:1;min-width:0}.hinfo strong{display:block;margin-bottom:4px}
+.done{width:35px;height:35px;border-radius:50%;border:2px solid #626978;background:transparent;color:white;font-size:19px}
+.done.checked{background:var(--blue);border-color:var(--blue)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#17191f;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:5px;justify-items:center}
+nav button.active{color:var(--blue)}
+nav span{font-size:21px}
+input,select{width:100%;background:#111318;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin:6px 0 14px}
+label{font-size:13px;color:#b5bac5}
+.days{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 15px}
+.days label{background:#292d36;padding:10px;border-radius:9px}
+.days input{width:auto;margin:0}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+h2{font-size:20px;margin:25px 0 12px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat .card{margin:0}
+.stat strong{font-size:27px;display:block;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Hábitos.</h1><small id="today"></small></div>
+ <div style="font-size:25px">◉</div>
+</header>
+
+<section id="home" class="section active">
+ <div class="card">
+  <small>PROGRESO DE HOY</small>
+  <h1 id="percent">0%</h1>
+  <div class="progress"><span id="bar"></span></div>
+  <small id="summary">Todavía no hay hábitos registrados.</small>
+ </div>
+ <h2>Mis hábitos de hoy</h2>
+ <div id="todayList"></div>
+ <button class="primary" onclick="show('habits')">＋ Agregar hábito</button>
+</section>
+
+<section id="habits" class="section">
+ <h2>Mis hábitos</h2>
+ <button class="primary" onclick="openForm()">＋ Nuevo hábito</button>
+ <div id="allList"></div>
+</section>
+
+<section id="calendar" class="section">
+ <h2>Historial</h2>
+ <div class="card">
+  <label>Consultar fecha</label>
+  <input type="date" id="historyDate">
+  <div id="historyList"></div>
+ </div>
+</section>
+
+<section id="stats" class="section">
+ <h2>Mis estadísticas</h2>
+ <div class="stat">
+  <div class="card"><small>HÁBITOS ACTIVOS</small><strong id="total">0</strong></div>
+  <div class="card"><small>COMPLETADOS HOY</small><strong id="completed">0</strong></div>
+  <div class="card"><small>CONSTANCIA HOY</small><strong id="rate">0%</strong></div>
+  <div class="card"><small>REGISTROS</small><strong id="records">0</strong></div>
+ </div>
+</section>
+
+<section id="formSection" class="section">
+ <h2 id="formTitle">Nuevo hábito</h2>
+ <div class="card">
+  <label>Nombre del hábito</label>
+  <input id="name" placeholder="Ej. Leer 20 minutos">
+  <label>Categoría</label>
+  <select id="category">
+   <option>Fitness</option><option>Salud</option><option>Descanso</option><option>Desarrollo</option><option>Productividad</option><option>Personal</option>
+  </select>
+  <label>Tipo de seguimiento</label>
+  <select id="type" onchange="toggleQuantity()">
+   <option value="yesno">Sí / No</option>
+   <option value="quantity">Por cantidad</option>
+  </select>
+  <div id="quantityFields" style="display:none">
+   <label>Objetivo diario</label>
+   <input id="goal" type="number" min="1" value="20">
+   <label>Unidad</label>
+   <input id="unit" placeholder="Minutos, litros, páginas...">
+  </div>
+  <label>Frecuencia</label>
+  <div class="days">
+   <label><input type="checkbox" value="1" checked> Lun</label>
+   <label><input type="checkbox" value="2" checked> Mar</label>
+   <label><input type="checkbox" value="3" checked> Mié</label>
+   <label><input type="checkbox" value="4" checked> Jue</label>
+   <label><input type="checkbox" value="5" checked> Vie</label>
+   <label><input type="checkbox" value="6" checked> Sáb</label>
+   <label><input type="checkbox" value="0" checked> Dom</label>
+  </div>
+  <label>Hora de recordatorio (opcional)</label>
+  <input id="reminder" type="time">
+  <div class="actions">
+   <button class="primary" onclick="saveHabit()">Guardar hábito</button>
+   <button class="secondary" onclick="show('habits')">Cancelar</button>
+  </div>
+ </div>
+</section>
+
+<nav>
+ <button class="active" data-tab="home" onclick="show('home')"><span>⌂</span>Inicio</button>
+ <button data-tab="habits" onclick="show('habits')"><span>✓</span>Hábitos</button>
+ <button data-tab="calendar" onclick="show('calendar')"><span>▦</span>Historial</button>
+ <button data-tab="stats" onclick="show('stats')"><span>◷</span>Estadísticas</button>
+</nav>
+
+<script>
+const KEY='habitos_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"habits":[],"logs":{}}');
+let editing=null;
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dateLabel=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+$('today').textContent=dateLabel.charAt(0).toUpperCase()+dateLabel.slice(1);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function show(id){
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ render();
+}
+function scheduled(h,date=today()){return h.days.includes(new Date(date+'T12:00:00').getDay())}
+function value(h,date=today()){return data.logs[date]?.[h.id]??0}
+function complete(h,date=today()){return h.type==='yesno'?!!value(h,date):Number(value(h,date))>=h.goal}
+function openForm(id=null){
+ editing=id;
+ let h=data.habits.find(x=>x.id===id);
+ $('formTitle').textContent=h?'Editar hábito':'Nuevo hábito';
+ $('name').value=h?.name||'';
+ $('category').value=h?.category||'Personal';
+ $('type').value=h?.type||'yesno';
+ $('goal').value=h?.goal||20;
+ $('unit').value=h?.unit||'';
+ $('reminder').value=h?.reminder||'';
+ document.querySelectorAll('.days input').forEach(x=>x.checked?h?.days.includes(Number(x.value)):false);
+ document.querySelectorAll('.days input').forEach(x=>x.checked=h?h.days.includes(Number(x.value)):true);
+ toggleQuantity();show('formSection');
+}
+function toggleQuantity(){$('quantityFields').style.display=$('type').value==='quantity'?'block':'none'}
+function saveHabit(){
+ let name=$('name').value.trim();
+ if(!name){alert('Escribe el nombre del hábito.');return}
+ let h={id:editing||String(Date.now()),name,category:$('category').value,type:$('type').value,goal:Number($('goal').value)||1,unit:$('unit').value.trim(),reminder:$('reminder').value,days:[...document.querySelectorAll('.days input:checked')].map(x=>Number(x.value)),active:true};
+ if(!h.days.length){alert('Selecciona al menos un día.');return}
+ if(editing)data.habits=data.habits.map(x=>x.id===editing?h:x);
+ else data.habits.push(h);
+ save();show('habits');
+}
+function removeHabit(id){
+ if(!confirm('¿Eliminar este hábito? Se conservarán los registros históricos.'))return;
+ data.habits=data.habits.filter(x=>x.id!==id);save();
+}
+function update(h){
+ let old=value(h);
+ if(h.type==='yesno')data.logs[today()]={...data.logs[today()], [h.id]:old?0:1};
+ else{
+  let n=prompt('¿Cuánto registraste? ('+h.unit+')',old);
+  if(n===null)return;
+  if(n.trim()===''||!Number.isFinite(Number(n))||Number(n)<0){alert('Introduce una cantidad válida.');return}
+  data.logs[today()]={...data.logs[today()],[h.id]:Number(n)};
+ }
+ save();
+}
+function row(h,date=today()){
+ let v=value(h,date),done=complete(h,date);
+ let control=h.type==='yesno'?`<button class="done ${done?'checked':''}" onclick="update(data.habits.find(x=>x.id==='${h.id}'))">${done?'✓':''}</button>`:`<button class="secondary" onclick="update(data.habits.find(x=>x.id==='${h.id}'))">${v} / ${h.goal} ${h.unit}</button>`;
+ return `<div class="habit"><div class="hicon">${({Fitness:'🏋️',Salud:'💧',Descanso:'🌙',Desarrollo:'📚',Productividad:'🎯',Personal:'✨'})[h.category]||'✨'}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>${h.category} · ${h.type==='yesno'?'Sí / No':h.goal+' '+escapeHTML(h.unit)}</small></div>${control}</div>`;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let hs=data.habits.filter(h=>h.active&&scheduled(h));
+ let done=hs.filter(h=>complete(h)).length;
+ let pct=hs.length?Math.round(done/hs.length*100):0;
+ $('percent').textContent=pct+'%';$('bar').style.width=pct+'%';
+ $('summary').textContent=hs.length?done+' de '+hs.length+' hábitos completados':'No tienes hábitos programados para hoy.';
+ $('todayList').innerHTML=hs.length?hs.map(h=>row(h)).join(''):'<div class="empty">Aún no hay hábitos para hoy.<br>¡Comienza agregando el primero!</div>';
+ $('allList').innerHTML=data.habits.length?data.habits.map(h=>`<div class="card">${row(h)}<div class="actions"><button class="secondary" onclick="openForm('${h.id}')">Editar</button><button class="secondary" onclick="removeHabit('${h.id}')">Eliminar</button></div></div>`).join(''):'<div class="empty">Tus hábitos aparecerán aquí.</div>';
+ $('total').textContent=data.habits.filter(h=>h.active).length;
+ $('completed').textContent=done;$('rate').textContent=pct+'%';
+ $('records').textContent=Object.values(data.logs).reduce((n,l)=>n+Object.values(l).filter(Boolean).length,0);
+ renderHistory();
+}
+function renderHistory(){
+ let date=$('historyDate').value||today();
+ $('historyList').innerHTML=data.habits.filter(h=>scheduled(h,date)).map(h=>`<div class="habit"><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>${h.type==='yesno'?(complete(h,date)?'Completado':'Pendiente'):value(h,date)+' / '+h.goal+' '+escapeHTML(h.unit)}</small></div><span>${complete(h,date)?'✓':'—'}</span></div>`).join('')||'<p class="muted">Sin hábitos programados.</p>';
+}
+$('historyDate').value=today();
+$('historyDate').addEventListener('change',renderHistory);
+render();
+</script>
+</body>
+</html>
