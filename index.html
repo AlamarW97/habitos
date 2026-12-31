@@ -30,8 +30,8 @@ small,.muted{color:var(--muted)}
 .hicon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045)),rgba(61,24,36,.28);border:1px solid rgba(255,230,236,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.17);font-size:23px}
 .hinfo{min-width:0;flex:1}.hinfo strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
 .streak{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border-radius:13px;padding:8px 10px;color:#ffc078;font-weight:750;background:linear-gradient(145deg,rgba(255,185,95,.18),rgba(255,157,55,.055)),rgba(68,38,28,.25);border:1px solid rgba(255,190,110,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);font-size:14px}
-.done{width:41px;height:41px;flex:0 0 41px;border-radius:50%;border:1px solid rgba(255,235,239,.28);background:rgba(255,255,255,.08);color:white;font-size:20px}
-.done.checked{background:linear-gradient(135deg,#ff7185,#d9234b);border-color:rgba(255,210,219,.55);box-shadow:0 5px 16px rgba(220,28,68,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+button.done{width:41px;height:41px;flex:0 0 41px;border-radius:50%;border:1px solid rgba(255,235,239,.28);background:rgba(255,255,255,.08);color:white;font-size:20px}
+button.done.checked{background:linear-gradient(135deg,#ff7185,#d9234b);border-color:rgba(255,210,219,.55);box-shadow:0 5px 16px rgba(220,28,68,.28),inset 0 1px 0 rgba(255,255,255,.25)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;line-height:1.5}
 nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;padding:14px 5px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.21),rgba(255,255,255,.045) 42%,rgba(255,91,119,.10)),rgba(31,18,25,.34);border:1px solid rgba(255,235,239,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.34),inset 0 -1px 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42),0 0 24px rgba(126,14,42,.13);backdrop-filter:blur(42px) saturate(230%) brightness(1.16);-webkit-backdrop-filter:blur(42px) saturate(230%) brightness(1.16);overflow:hidden}
 nav:before{content:"";position:absolute;inset:0 8% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);pointer-events:none}
@@ -53,26 +53,26 @@ label{font-size:13px;color:#c9bfc4}.days{display:flex;gap:7px;flex-wrap:wrap;mar
 .metric-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.metric-line:last-child{border:0}
 '.subtle{font-size:13px;color:var(--muted)}.habit-stat{padding:15px;margin:12px 0}.habit-stat .metric-line{padding:8px 0}
 /* Calendario mensual individual por hábito */
-.month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 14px}
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin:2px 0 14px}.month-head strong{min-width:0;overflow-wrap:anywhere}
 .month-head strong{font-size:16px;text-transform:capitalize}
 .month-actions{display:flex;gap:7px}
 .month-actions button{width:34px;height:34px;border-radius:11px;padding:0;font-size:20px;line-height:1}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;width:100%;min-width:0;align-items:stretch}
 .calendar-dow{font-size:11px;color:var(--muted);padding:4px 0 7px}
-.calendar-day{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:11px;border:1px solid transparent;background:rgba(210,235,255,.045);color:#eaf5ff;font-size:13px;font-weight:600}
+.calendar-day{position:relative;display:grid;place-items:center;width:100%;min-width:0;min-height:0;aspect-ratio:1;border-radius:11px;border:1px solid transparent;background:rgba(210,235,255,.045);color:#eaf5ff;font-size:13px;font-weight:600;line-height:1}
 .calendar-day.done{background:linear-gradient(145deg,#35DDF0,#397BFA);color:#061321;border-color:rgba(220,250,255,.55);box-shadow:0 0 12px rgba(39,201,238,.24)}
 .calendar-day.missed{background:rgba(255,174,92,.13);border-color:rgba(255,190,115,.35);color:#ffd19a}
 .calendar-day.rest{background:rgba(255,255,255,.025);color:rgba(167,182,202,.48)}
 .calendar-day.future{background:rgba(130,165,200,.07);color:rgba(195,215,235,.55)}
 .calendar-day.before{opacity:.22}
 .calendar-day.today{outline:2px solid rgba(255,255,255,.85);outline-offset:1px}
-.calendar-legend{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:14px;color:var(--muted);font-size:11px}
-.calendar-legend span{display:inline-flex;align-items:center;gap:5px}
-.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.calendar-legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin-top:14px;color:var(--muted);font-size:11px;line-height:1.35;min-width:0}
+.calendar-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-width:0}
+.legend-dot{width:9px;height:9px;min-width:9px;flex:0 0 9px;border-radius:50%;display:inline-block}
 .legend-dot.done{background:#35DDF0}.legend-dot.missed{background:#ffbd75}.legend-dot.rest{background:rgba(190,210,230,.35)}
-.calendar-summary{font-size:12px;color:var(--muted);margin:12px 0 0}
+.calendar-summary{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5;overflow-wrap:anywhere}
 
-@media(max-width:360px){body{padding-left:13px;padding-right:13px}.habit{gap:7px}.streak{padding:7px 8px;font-size:13px}.done{width:38px;height:38px;flex-basis:38px}nav{left:8px;right:8px}nav button{min-width:58px}}
+@media(max-width:360px){.calendar-grid{gap:4px}.calendar-day{border-radius:8px;font-size:12px}.calendar-legend{gap:8px 10px;font-size:10px}body{padding-left:13px;padding-right:13px}.habit{gap:7px}.streak{padding:7px 8px;font-size:13px}button.done{width:38px;height:38px;flex-basis:38px}nav{left:8px;right:8px}nav button{min-width:58px}}
 
 /* LIQUID GLASS — azul noche / turquesa */
 :root{
@@ -144,7 +144,7 @@ body:after{background:radial-gradient(circle,rgba(0,199,220,.22),rgba(0,199,220,
   backdrop-filter:blur(16px) saturate(150%);
 }
 .done{border:1px solid rgba(218,244,255,.38);background:rgba(210,238,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.20);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.done.checked{background:linear-gradient(135deg,#35DDF0,#397BFA);border-color:rgba(211,250,255,.62);box-shadow:0 5px 18px rgba(35,176,230,.30),inset 0 1px 0 rgba(255,255,255,.38)}
+button.done.checked{background:linear-gradient(135deg,#35DDF0,#397BFA);border-color:rgba(211,250,255,.62);box-shadow:0 5px 18px rgba(35,176,230,.30),inset 0 1px 0 rgba(255,255,255,.38)}
 nav{
   background:
     linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 38%,rgba(70,190,230,.075)),
@@ -243,6 +243,7 @@ function weekday(date){return new Date(date+'T12:00:00').getDay()}
 function scheduled(h,date=today()){return Array.isArray(h.days)&&h.days.includes(weekday(date))}
 function value(h,date=today()){return data.logs[date]?.[h.id]??0}
 function complete(h,date=today()){return h.type==='yesno'?!!value(h,date):Number(value(h,date))>=Number(h.goal)}
+function firstTrackedDate(h){if(h.createdAt)return h.createdAt;let dates=Object.keys(data.logs).filter(date=>Object.prototype.hasOwnProperty.call(data.logs[date]||{},h.id)).sort();return dates[0]||today()}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function icon(h){return ({Fitness:'🏋️',Salud:'💧',Descanso:'🌙',Desarrollo:'📚',Productividad:'🎯',Personal:'✨'})[h.category]||'✨'}
@@ -309,17 +310,17 @@ function monthCalendar(h,month){
  let offset=(first.getDay()+6)%7,labels=['L','M','X','J','V','S','D'];
  let cells=labels.map(d=>`<div class="calendar-dow">${d}</div>`).join('');
  for(let i=0;i<offset;i++)cells+='<div aria-hidden="true"></div>';
- let completed=0,missed=0,rest=0;
+ let completed=0,missed=0,rest=0,untracked=0;
  for(let day=1;day<=daysInMonth;day++){
   let date=year+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
-  let before=!!h.createdAt&&date<h.createdAt,planned=!before&&scheduled(h,date),done=planned&&complete(h,date),past=date<=today();
+  let trackingStart=firstTrackedDate(h),before=date<trackingStart,planned=!before&&scheduled(h,date),done=planned&&complete(h,date),past=date<=today();
   let status=before?'before':done?'done':planned?(past?'missed':'future'):'rest';
-  if(done)completed++;else if(status==='missed')missed++;else if(status==='rest')rest++;
-  let title=before?'Antes de crear el hábito':done?'Completado':status==='missed'?'Día programado, no completado':status==='future'?'Día programado':'Día de descanso';
+  if(done)completed++;else if(status==='missed')missed++;else if(status==='rest')rest++;else if(before)untracked++;
+  let title=before?'Sin seguimiento todavía':done?'Completado':status==='missed'?'Día programado, no completado':status==='future'?'Día programado':'Día de descanso';
   cells+=`<div class="calendar-day ${status} ${date===today()?'today':''}" title="${title}" aria-label="${day}: ${title}">${day}</div>`;
  }
  let monthName=new Intl.DateTimeFormat('es-MX',{month:'long',year:'numeric'}).format(first);
- return `<div class="month-head"><strong>${monthName}</strong></div><div class="calendar-grid">${cells}</div><div class="calendar-legend"><span><i class="legend-dot done"></i>Realizado</span><span><i class="legend-dot missed"></i>Pendiente</span><span><i class="legend-dot rest"></i>Descanso</span></div><p class="calendar-summary">${completed} realizados · ${missed} pendientes · ${rest} descansos</p>`;
+ return `<div class="month-head"><strong>${monthName}</strong></div><div class="calendar-grid">${cells}</div><div class="calendar-legend"><span><i class="legend-dot done"></i>Realizado</span><span><i class="legend-dot missed"></i>Pendiente</span><span><i class="legend-dot rest"></i>Descanso</span></div><p class="calendar-summary">${completed} realizados · ${missed} pendientes · ${rest} descansos${untracked?` · ${untracked} sin seguimiento`:''}</p>`;
 }
 function changeCalendarMonth(amount){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+amount,1);renderHistory();if($('detail').classList.contains('active'))renderDetail()}
 function renderHistory(){
