@@ -221,12 +221,11 @@ nav button.active{transform:translateY(-1px)}
 @media(max-width:390px){.habit-stat{padding:17px 14px}.habit-stat .detail-top{gap:11px}.habit-stat .hicon{width:56px;height:56px;flex-basis:56px}.calendar-grid{gap:5px}.calendar-day{min-height:36px}}
 
 /* Barra inferior minimalista: solo el indicador Liquid Glass se desplaza */
-nav.nav-clean{position:fixed!important;z-index:1000;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;background:linear-gradient(180deg,rgba(5,6,8,0),rgba(5,6,8,.78) 32%,rgba(5,6,8,.96) 100%)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:isolate;overflow:visible;padding:18px 5px 6px}
+nav.nav-clean{position:fixed!important;z-index:1000;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%;min-height:calc(132px + env(safe-area-inset-bottom));display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:0;background:linear-gradient(180deg,rgba(5,6,8,0) 0%,rgba(5,6,8,.28) 22%,rgba(5,6,8,.78) 55%,#050608 88%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;isolation:isolate;overflow:visible;padding:48px 10px calc(12px + env(safe-area-inset-bottom))}
 nav.nav-clean:before,nav.nav-clean:after{display:none!important;content:none!important}
-nav.nav-clean .nav-indicator{position:absolute;z-index:0;top:18px;bottom:5px;left:5px;width:calc((100% - 10px)/4);transform:translateX(var(--nav-index,0%));background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.075) 55%,rgba(55,205,235,.16)),rgba(45,75,105,.23);border:1px solid rgba(225,245,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 18px rgba(30,160,210,.13);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%)}
-nav.nav-clean button{gap:6px;padding:9px 2px;color:#A7B0BF}
-nav.nav-clean button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s ease,filter .28s ease}
-nav.nav-clean button span{font-size:12px;line-height:1.2}
+nav.nav-clean .nav-indicator{position:absolute;z-index:0;top:50px;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;width:calc((100% - 20px)/4);transform:translateX(var(--nav-index,0%));background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.075) 55%,rgba(55,205,235,.16)),rgba(45,75,105,.23);border:1px solid rgba(225,245,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 18px rgba(30,160,210,.13);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%)}
+nav.nav-clean button{height:64px;min-width:0;display:grid;place-items:center;gap:0;padding:0 2px;color:#A7B0BF}
+nav.nav-clean button svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s ease,filter .28s ease}
 nav.nav-clean button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.35)}
 nav.nav-clean button.active svg{transform:scale(1.08);filter:drop-shadow(0 0 5px rgba(67,221,242,.45))}
 @media(prefers-reduced-motion:reduce){nav.nav-clean button svg{transition:none}}
@@ -282,10 +281,10 @@ nav.nav-clean button.active svg{transform:scale(1.08);filter:drop-shadow(0 0 5px
 
 <nav class="nav-clean">
  <div class="nav-indicator" aria-hidden="true"></div>
- <button class="active" data-tab="home" onclick="show('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
- <button data-tab="habits" onclick="show('habits')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Hábitos</span></button>
- <button data-tab="calendar" onclick="show('calendar')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>Historial</span></button>
- <button data-tab="stats" onclick="show('stats')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-5M13 16V7M18 16v-9"/></svg><span>Estadísticas</span></button>
+ <button class="active" data-tab="home" onclick="show('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+ <button data-tab="habits" onclick="show('habits')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button>
+ <button data-tab="calendar" onclick="show('calendar')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></button>
+ <button data-tab="stats" onclick="show('stats')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-5M13 16V7M18 16v-9"/></svg></button>
 </nav>
 
 <script>
