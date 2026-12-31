@@ -6,50 +6,53 @@
 <meta name="theme-color" content="#101114">
 <title>Hábitos</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:rgba(38,42,54,.34);--line:rgba(220,230,255,.14);--blue:#6198ff;--muted:#a0a6b4;--orange:#ffad55}
+:root{color-scheme:dark;--bg:#09090c;--panel:rgba(48,17,25,.34);--line:rgba(255,220,226,.15);--red:#ff4968;--muted:#a9a2aa;--orange:#ffad55}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(112px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f6fa;background:radial-gradient(ellipse at 12% 0%,rgba(91,129,205,.16),transparent 38%),radial-gradient(ellipse at 100% 55%,rgba(103,84,167,.10),transparent 38%),#101114}
-button,input,select{font:inherit}
-button{cursor:pointer}
+html{background:var(--bg);min-height:100%;overflow-x:hidden}
+body{margin:0;min-height:100vh;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(116px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f7f4f5;background:radial-gradient(ellipse at 50% -12%,rgba(145,18,43,.58),transparent 48%),radial-gradient(ellipse at 4% 32%,rgba(105,13,35,.32),transparent 42%),radial-gradient(ellipse at 100% 72%,rgba(115,18,42,.26),transparent 43%),linear-gradient(155deg,#10090d 0%,#09090c 48%,#10090e 100%);isolation:isolate}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(64px);opacity:.85}
+body:before{width:78vw;height:78vw;left:-34vw;top:17vh;background:radial-gradient(circle,rgba(153,20,48,.35),rgba(153,20,48,0) 70%)}
+body:after{width:82vw;height:82vw;right:-40vw;top:48vh;background:radial-gradient(circle,rgba(113,15,39,.32),rgba(113,15,39,0) 70%)}
+button,input,select{font:inherit}button{cursor:pointer}
 header{display:flex;align-items:center;justify-content:space-between;padding:17px 0 30px}
-h1{font-size:30px;letter-spacing:-1px;margin:0}
-h2{font-size:23px;letter-spacing:-.45px;margin:27px 0 16px}
-h3{margin:0;font-size:20px}
+h1{font-size:30px;letter-spacing:-1px;margin:0}h2{font-size:23px;letter-spacing:-.45px;margin:27px 0 16px}h3{margin:0;font-size:20px}
 small,.muted{color:var(--muted)}
-.glass{background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 48%,rgba(115,145,210,.045)),var(--panel);border:1px solid var(--line);border-top-color:rgba(255,255,255,.2);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 16px 38px rgba(0,0,0,.2);backdrop-filter:blur(36px) saturate(205%);-webkit-backdrop-filter:blur(36px) saturate(205%)}
+.glass{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.035) 34%,rgba(255,91,119,.105) 72%,rgba(255,255,255,.025)),rgba(43,17,25,.36);border:1px solid rgba(255,225,231,.19);border-top-color:rgba(255,245,247,.42);border-radius:25px;box-shadow:inset 0 1px 1px rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.055),0 18px 42px rgba(0,0,0,.34),0 2px 18px rgba(116,15,39,.10);backdrop-filter:blur(34px) saturate(210%) brightness(1.12);-webkit-backdrop-filter:blur(34px) saturate(210%) brightness(1.12)}
+.glass:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.018) 48%,transparent);pointer-events:none}
 .card{padding:19px;margin:14px 0}
-.primary{border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 19px;color:white;font-weight:650;background:linear-gradient(135deg,#75a9ff,#477fe9);box-shadow:0 7px 22px rgba(69,125,235,.2)}
-.secondary{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 15px;color:white;background:rgba(255,255,255,.075)}
+.primary{border:1px solid rgba(255,210,219,.42);border-radius:17px;padding:14px 19px;color:white;font-weight:650;background:linear-gradient(135deg,#ff6b80 0%,#df294d 52%,#a91136 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 8px 25px rgba(200,24,62,.27),0 0 18px rgba(226,35,76,.12)}
+.secondary{border:1px solid rgba(255,225,231,.16);border-radius:14px;padding:11px 15px;color:#f8eef1;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045)),rgba(49,26,33,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .section{display:none}.section.active{display:block}
 .progress{height:9px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden;margin:15px 0}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#5794ff,#a1c5ff);border-radius:20px;transition:width .25s}
-.habit{display:flex;align-items:center;gap:11px;padding:15px 0;border-bottom:1px solid var(--line);min-width:0}
-.habit:last-child{border-bottom:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d91e47,#ff8190);border-radius:20px;transition:width .25s;box-shadow:0 0 12px rgba(255,63,96,.45)}
+.habit{display:flex;align-items:center;gap:11px;padding:15px 0;border-bottom:1px solid var(--line);min-width:0}.habit:last-child{border-bottom:0}
 .habit-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer}
-.hicon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,rgba(133,160,210,.2),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.1);font-size:23px}
+.hicon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045)),rgba(61,24,36,.28);border:1px solid rgba(255,230,236,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.17);font-size:23px}
 .hinfo{min-width:0;flex:1}.hinfo strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
-.streak{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border-radius:13px;padding:8px 10px;color:#ffb45f;font-weight:750;background:rgba(255,157,55,.12);border:1px solid rgba(255,170,70,.24);font-size:14px}
-.done{width:41px;height:41px;flex:0 0 41px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:white;font-size:20px}
-.done.checked{background:linear-gradient(135deg,#75a9ff,#477fe9);border-color:#8ab7ff}
+.streak{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border-radius:13px;padding:8px 10px;color:#ffc078;font-weight:750;background:linear-gradient(145deg,rgba(255,185,95,.18),rgba(255,157,55,.055)),rgba(68,38,28,.25);border:1px solid rgba(255,190,110,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);font-size:14px}
+.done{width:41px;height:41px;flex:0 0 41px;border-radius:50%;border:1px solid rgba(255,235,239,.28);background:rgba(255,255,255,.08);color:white;font-size:20px}
+.done.checked{background:linear-gradient(135deg,#ff7185,#d9234b);border-color:rgba(255,210,219,.55);box-shadow:0 5px 16px rgba(220,28,68,.28),inset 0 1px 0 rgba(255,255,255,.25)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;line-height:1.5}
-nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;padding:13px 5px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055) 42%,rgba(120,145,190,.09)),rgba(31,35,47,.28);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -1px 1px rgba(255,255,255,.06),0 12px 36px rgba(0,0,0,.32);backdrop-filter:blur(42px) saturate(230%);-webkit-backdrop-filter:blur(42px) saturate(230%);overflow:hidden}nav:before{content:"";position:absolute;inset:0 8% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;padding:14px 5px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.21),rgba(255,255,255,.045) 42%,rgba(255,91,119,.10)),rgba(31,18,25,.34);border:1px solid rgba(255,235,239,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.34),inset 0 -1px 1px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.42),0 0 24px rgba(126,14,42,.13);backdrop-filter:blur(42px) saturate(230%) brightness(1.16);-webkit-backdrop-filter:blur(42px) saturate(230%) brightness(1.16);overflow:hidden}
+nav:before{content:"";position:absolute;inset:0 8% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);pointer-events:none}
 nav button{border:0;background:none;color:var(--muted);font-size:12px;display:grid;gap:5px;justify-items:center;min-width:65px;padding:3px}
-nav button.active{color:#79aaff}nav span{font-size:22px}
-input,select{display:block;width:100%;max-width:100%;min-width:0;background:rgba(12,14,19,.64);border:1px solid var(--line);border-radius:14px;padding:13px;color:white;margin:7px 0 16px}
-input[type=date]{display:block;box-sizing:border-box;width:100%;inline-size:100%;min-width:0;max-width:100%;padding:13px 10px;overflow:hidden;text-align:center;appearance:none;-webkit-appearance:none}input[type=date]::-webkit-date-and-time-value{text-align:center;min-height:1.2em}.glass.card{min-width:0;max-width:100%;overflow:hidden}
-label{font-size:13px;color:#c0c5d0}
-.days{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 17px}.days label{background:rgba(255,255,255,.07);padding:9px;border-radius:10px}.days input{display:inline;width:auto;margin:0}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{padding:16px;min-width:0}.stat strong{font-size:27px;display:block;margin:8px 0}.stat small{font-size:11px;letter-spacing:.3px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.detail-top{display:flex;align-items:center;gap:13px}.detail-top .hicon{width:58px;height:58px;flex-basis:58px}
-.back{background:transparent;color:#8eb5ff;border:0;padding:7px 0;font-weight:600}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
-.weekday{text-align:center;color:var(--muted);font-size:12px}
+nav button.active{color:#ff8295;text-shadow:0 0 12px rgba(255,75,108,.28)}nav span{font-size:22px}
+input,select{display:block;width:100%;max-width:100%;min-width:0;background:rgba(12,9,13,.62);border:1px solid rgba(255,220,228,.16);border-radius:14px;padding:13px;color:white;margin:7px 0 16px}
+input[type=date]{display:block;box-sizing:border-box;width:100%;inline-size:100%;min-width:0;max-width:100%;margin:7px 0 16px;padding:12px 8px;font-size:16px;line-height:1.25;overflow:hidden;white-space:nowrap;text-align:center;appearance:none;-webkit-appearance:none;-webkit-min-logical-width:0;border-radius:14px}
+input[type=date]::-webkit-date-and-time-value{display:block;width:100%;min-width:0;text-align:center;min-height:1.2em}input[type=date]::-webkit-calendar-picker-indicator{opacity:.72;margin:0 2px}
+.glass.card{min-width:0;max-width:100%;overflow:hidden}
+label{font-size:13px;color:#c9bfc4}.days{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 17px}.days label{background:rgba(255,255,255,.07);padding:9px;border-radius:10px}.days input{display:inline;width:auto;margin:0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{padding:16px;min-width:0;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025)),rgba(48,19,29,.30)}
+.stat strong{font-size:27px;display:block;margin:8px 0}.stat small{font-size:11px;letter-spacing:.3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.detail-top{display:flex;align-items:center;gap:13px}.detail-top .hicon{width:58px;height:58px;flex-basis:58px}
+.back{background:transparent;color:#ff91a1;border:0;padding:7px 0;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}.weekday{text-align:center;color:var(--muted);font-size:12px}
 .weekbar{height:55px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line);display:flex;align-items:end;overflow:hidden;margin:5px 0}
-.weekbar span{display:block;width:100%;background:linear-gradient(#8bb7ff,#4e88f4);border-radius:8px 8px 0 0}
+.weekbar span{display:block;width:100%;background:linear-gradient(#ff899b,#c91b43);border-radius:8px 8px 0 0}
 .metric-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.metric-line:last-child{border:0}
-.subtle{font-size:13px;color:var(--muted)}
+.subtle{font-size:13px;color:var(--muted)}.habit-stat{padding:15px;margin:12px 0}.habit-stat .metric-line{padding:8px 0}
+@media(max-width:360px){body{padding-left:13px;padding-right:13px}.habit{gap:7px}.streak{padding:7px 8px;font-size:13px}.done{width:38px;height:38px;flex-basis:38px}nav{left:8px;right:8px}nav button{min-width:58px}}
 </style>
 </head>
 <body>
@@ -81,6 +84,7 @@ label{font-size:13px;color:#c0c5d0}
   <div class="glass stat"><small>CONSTANCIA HOY</small><strong id="rate">0%</strong></div>
   <div class="glass stat"><small>REGISTROS</small><strong id="records">0</strong></div>
  </div><h2>Rachas destacadas</h2><div class="glass card" id="streakList"></div>
+ <h2>Rendimiento por hábito</h2><div id="habitStats"></div>
  <h2>Mis datos</h2><div class="glass card"><p class="muted">Guarda una copia de tus hábitos y registros.</p><button class="primary" onclick="backup()">↓ Exportar respaldo</button></div>
 </section>
 
@@ -191,6 +195,7 @@ function render(){
  $('allList').innerHTML=data.habits.length?data.habits.map(h=>`<div class="glass card">${row(h,today(),true)}<div class="actions"><button class="secondary" onclick="openForm('${h.id}')">Editar</button><button class="secondary" onclick="removeHabit('${h.id}')">Eliminar</button></div></div>`).join(''):'<div class="empty">Tus hábitos aparecerán aquí.</div>';
  $('total').textContent=data.habits.filter(h=>h.active!==false).length;$('completed').textContent=done;$('rate').textContent=pct+'%';$('records').textContent=Object.values(data.logs).reduce((n,l)=>n+Object.values(l).filter(Boolean).length,0);
  $('streakList').innerHTML=data.habits.length?data.habits.map(h=>{let s=streak(h);return `<div class="habit"><div class="habit-main" onclick="openDetail('${h.id}')"><div class="hicon">${icon(h)}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>Mejor racha: ${s.best} ${s.best===1?'día':'días'}</small></div></div><div class="streak">🔥 ${s.current}</div></div>`}).join(''):'<p class="muted">Todavía no tienes hábitos.</p>';
+ $('habitStats').innerHTML=data.habits.length?data.habits.map(h=>{let st=statsFor(h),s=streak(h);return `<div class="glass habit-stat"><div class="detail-top"><div class="hicon">${icon(h)}</div><div class="hinfo"><strong>${escapeHTML(h.name)}</strong><small>${escapeHTML(h.category)}</small></div><div class="streak">🔥 ${s.current}</div></div><div class="metric-line"><span class="muted">Cumplimiento</span><strong>${st.rate}%</strong></div><div class="metric-line"><span class="muted">Días completados</span><strong>${st.done} / ${st.total}</strong></div><div class="metric-line"><span class="muted">Mejor racha</span><strong>${s.best} ${s.best===1?'día':'días'}</strong></div><div class="progress"><span style="width:${st.rate}%;background:linear-gradient(90deg,#d91e47,#ff8190)"></span></div><button class="secondary" onclick="openDetail('${h.id}')">Ver detalle</button></div>`}).join(''):'<p class="muted">Todavía no tienes hábitos.</p>';
  renderHistory();
 }
 function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='habitos-respaldo-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
