@@ -274,6 +274,21 @@ header{padding-bottom:24px}
 /* Unificación de pestañas y progreso en la identidad turquesa */
 .progress span,.weekbar span{background:linear-gradient(90deg,#20BFCB,#67E7D0)!important;box-shadow:0 0 13px rgba(67,221,208,.38)!important}
 .habit-stat .progress span{background:linear-gradient(90deg,#20BFCB,#67E7D0)!important}
+
+/* Detalle de hábito: progreso y configuración sin duplicar el calendario */
+.detail-heading{margin:10px 0 18px;gap:14px}
+.detail-edit{width:100%;margin:2px 0 8px}
+.detail-metrics{gap:12px}
+.detail-metrics .stat{padding:17px 15px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.detail-metrics .stat strong{font-size:29px;margin:10px 0}
+.detail-metrics .metric-warm{color:#FFC078}
+.detail-metrics .metric-cool{color:#67E7D0}
+.detail-routine{padding:7px 18px;margin-top:0}
+.detail-routine .metric-line{align-items:flex-start;gap:16px}
+.detail-routine .metric-line strong{text-align:right;max-width:62%;line-height:1.4}
+.detail-danger{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 10px;padding:14px 0;border-top:1px solid rgba(190,225,255,.12);color:var(--muted);font-size:12px}
+.detail-danger button{color:#ff9aa9;border-color:rgba(255,130,155,.25);white-space:nowrap}
+@media(max-width:360px){.detail-metrics{gap:8px}.detail-metrics .stat{padding:14px 11px;min-height:124px}.detail-metrics .stat strong{font-size:25px}.detail-danger{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -441,14 +456,15 @@ function openDetail(id){selectedHabit=id;renderDetail();show('detail')}
 function renderDetail(){
  let h=data.habits.find(x=>x.id===selectedHabit);if(!h){show('stats');return}
  let s=streak(h),st=statsFor(h);
- $('detailContent').innerHTML=`<div class="detail-top"><div class="hicon">${icon(h)}</div><div><h2 style="margin:0 0 5px">${escapeHTML(h.name)}</h2><small>${escapeHTML(h.category)} · ${h.type==='yesno'?'Sí / No':escapeHTML(h.goal+' '+h.unit)}</small></div></div>
- <div class="stat-grid" style="margin-top:18px">
- <div class="glass stat"><small>RACHA ACTUAL</small><strong style="color:#ffad55">🔥 ${s.current}</strong><small>días programados</small></div>
+ $('detailContent').innerHTML=`<div class="detail-top detail-heading"><div class="hicon">${icon(h)}</div><div class="hinfo"><h2 style="margin:0 0 5px">${escapeHTML(h.name)}</h2><small>${escapeHTML(h.category)} · ${h.type==='yesno'?'Sí / No':escapeHTML(h.goal+' '+h.unit)}</small></div></div>
+ <button class="primary detail-edit" onclick="openForm('${h.id}')">✎ Editar hábito</button>
+ <h2>Tu progreso</h2><div class="stat-grid detail-metrics">
+ <div class="glass stat"><small>RACHA ACTUAL</small><strong class="metric-warm">🔥 ${s.current}</strong><small>días programados</small></div>
  <div class="glass stat"><small>MEJOR RACHA</small><strong>🔥 ${s.best}</strong><small>días programados</small></div>
- <div class="glass stat"><small>COMPLETADOS</small><strong>${st.done}</strong><small>registros</small></div>
- <div class="glass stat"><small>CUMPLIMIENTO</small><strong style="color:#82adff">${st.rate}%</strong><small>${st.done} de ${st.total} días programados</small></div></div>
- <h2>Calendario de actividad</h2><div class="glass card">${monthCalendar(h,calendarMonth)}<p class="calendar-summary">Los días de descanso no cuentan como incumplimiento.</p></div>
- <h2>Configuración</h2><div class="glass card"><div class="metric-line"><span class="muted">Días programados</span><strong>${h.days.map(d=>['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d]).join(', ')}</strong></div><div class="actions"><button class="secondary" onclick="openForm('${h.id}')">Editar hábito</button><button class="secondary" onclick="removeHabit('${h.id}');show('stats')">Eliminar hábito</button></div></div>`;
+ <div class="glass stat"><small>DÍAS COMPLETADOS</small><strong>${st.done}</strong><small>registros</small></div>
+ <div class="glass stat"><small>CUMPLIMIENTO</small><strong class="metric-cool">${st.rate}%</strong><small>${st.done} de ${st.total} días programados</small></div></div>
+ <h2>Tu rutina</h2><div class="glass card detail-routine"><div class="metric-line"><span class="muted">Frecuencia</span><strong>${h.days.map(d=>['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d]).join(', ')}</strong></div><div class="metric-line"><span class="muted">Seguimiento</span><strong>${h.type==='yesno'?'Sí / No':escapeHTML(h.goal+' '+h.unit)}</strong></div><div class="metric-line"><span class="muted">Recordatorio</span><strong>${h.reminder?escapeHTML(h.reminder):'No configurado'}</strong></div></div>
+ <div class="detail-danger"><span>¿Ya no necesitas este hábito?</span><button class="secondary" onclick="if(confirm('¿Eliminar este hábito? Sus registros históricos se conservarán.')){data.habits=data.habits.filter(x=>x.id!=='${h.id}');save();show('home')}">Eliminar hábito</button></div>`;
 }
 function monthCalendar(h,month){
  let year=month.getFullYear(),m=month.getMonth(),first=new Date(year,m,1),daysInMonth=new Date(year,m+1,0).getDate();
