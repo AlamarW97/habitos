@@ -231,12 +231,26 @@ nav.nav-clean button.active{color:#67E7F5;text-shadow:0 0 13px rgba(67,221,242,.
 nav.nav-clean button.active svg{transform:scale(1.08);filter:drop-shadow(0 0 5px rgba(67,221,242,.45))}
 @media(prefers-reduced-motion:reduce){nav.nav-clean button svg{transition:none}}
 
+
+/* Frase motivacional diaria: discreta, persistente durante el día */
+.daily-quote{padding:17px 19px;margin:0 0 18px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 48%,rgba(55,205,235,.07)),rgba(13,29,49,.30)}
+.quote-kicker{display:flex;align-items:center;justify-content:space-between;color:#67DFF0;font-size:10px;font-weight:750;letter-spacing:1.25px}
+.quote-kicker span:last-child{font-size:18px;text-shadow:0 0 12px rgba(67,221,242,.45)}
+.quote-text{font-size:17px;line-height:1.42;font-weight:650;letter-spacing:-.2px;margin:11px 0 8px;color:#F4F8FC}
+.quote-signoff{font-size:11px;color:#A7B6CA}
+@media(max-width:360px){.daily-quote{padding:15px 16px}.quote-text{font-size:16px}}
+
 </style>
 </head>
 <body>
 <header><div><h1>Hábitos.</h1><small id="today"></small></div><div aria-hidden="true" style="font-size:25px">◉</div></header>
 
 <section id="home" class="section active">
+ <div class="glass card daily-quote" aria-live="polite">
+  <div class="quote-kicker"><span>MENTALIDAD DEL DÍA</span><span aria-hidden="true">✦</span></div>
+  <p id="dailyQuoteText" class="quote-text"></p>
+  <small class="quote-signoff">Un día a la vez. Mantén el compromiso.</small>
+ </div>
  <div class="glass card"><small>PROGRESO DE HOY</small><h1 id="percent">0%</h1><div class="progress"><span id="bar"></span></div><small id="summary">Comienza tu día.</small></div>
  <h2>Mis hábitos de hoy</h2><div id="todayList"></div>
  <button class="primary" onclick="openForm()">＋ Agregar hábito</button>
@@ -297,6 +311,46 @@ if(!data.logs||typeof data.logs!=='object')data.logs={};
 let editing=null,selectedHabit=null,expandedHabit=null;let calendarMonth=new Date();calendarMonth.setDate(1);let selectedCalendarHabit='';
 const $=id=>document.getElementById(id);
 function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+const dailyQuotes=[
+ 'La motivación te ayuda a comenzar. La disciplina te mantiene avanzando.',
+ 'No negocies con tus objetivos por un momento de comodidad.',
+ 'Haz lo que dijiste que harías, incluso cuando nadie te esté mirando.',
+ 'Tu futuro se construye con las decisiones que tomas hoy.',
+ 'No todos los días tendrás ganas. Hazlo de todos modos.',
+ 'La constancia convierte el esfuerzo en resultados.',
+ 'La disciplina es elegir lo que más quieres por encima de lo que quieres ahora.',
+ 'No necesitas un día perfecto. Necesitas cumplir con lo que te toca hoy.',
+ 'Cada promesa que te cumples fortalece la confianza en ti.',
+ 'Avanza aunque sea poco. Lo importante es no abandonar el camino.',
+ 'Tus hábitos hablan por ti cuando las palabras se quedan cortas.',
+ 'Hazlo por la persona en la que te estás convirtiendo.',
+ 'La comodidad de hoy no debe costarte el objetivo de mañana.',
+ 'El progreso no siempre se nota, pero cada esfuerzo cuenta.',
+ 'Sé constante incluso cuando los resultados todavía no se ven.',
+ 'No esperes sentirte preparado. Empieza y construye el impulso.',
+ 'La disciplina transforma las intenciones en acciones.',
+ 'Un mal día no borra tu avance. Retoma el compromiso.',
+ 'Tu única competencia es la persona que eras ayer.',
+ 'Cumple lo pequeño hoy para poder alcanzar lo grande mañana.',
+ 'No dependas de las ganas: construye una rutina que te sostenga.',
+ 'La fuerza de voluntad crece cada vez que eliges continuar.',
+ 'Haz que tus acciones estén a la altura de tus objetivos.',
+ 'No abandones porque hoy sea difícil. Recuerda por qué empezaste.',
+ 'La constancia es hacer lo necesario, una y otra vez.',
+ 'Cada día tienes otra oportunidad para demostrarte de qué eres capaz.',
+ 'Los resultados llegan después de repetir las buenas decisiones.',
+ 'No busques excusas que te alejen de la vida que quieres construir.',
+ 'La disciplina también es descansar y volver a cumplir mañana.',
+ 'Termina el día orgulloso de haber respetado tu compromiso.'
+];
+function renderDailyQuote(){
+ const date=today();
+ const [year,month,day]=date.split('-').map(Number);
+ const dayNumber=Math.floor(Date.UTC(year,month-1,day)/86400000);
+ const index=((dayNumber%dailyQuotes.length)+dailyQuotes.length)%dailyQuotes.length;
+ $('dailyQuoteText').textContent='“'+dailyQuotes[index]+'”';
+}
 function shiftDate(date,n){let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function weekday(date){return new Date(date+'T12:00:00').getDay()}
 function scheduled(h,date=today()){return Array.isArray(h.days)&&h.days.includes(weekday(date))}
@@ -396,6 +450,7 @@ function renderHistory(){
 }
 
 function render(){
+ renderDailyQuote();
  let hs=data.habits.filter(h=>h.active!==false&&scheduled(h)),done=hs.filter(h=>complete(h)).length,pct=hs.length?Math.round(done/hs.length*100):0;
  $('percent').textContent=pct+'%';$('bar').style.width=pct+'%';$('summary').textContent=hs.length?done+' de '+hs.length+' hábitos completados':'No tienes hábitos programados para hoy.';
  $('todayList').innerHTML=hs.length?hs.map(h=>row(h)).join(''):'<div class="empty">Aún no hay hábitos para hoy.<br>¡Comienza agregando el primero!</div>';
