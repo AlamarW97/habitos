@@ -291,7 +291,7 @@ header{padding-bottom:24px}
  </section>
  <div class="glass card"><small>PROGRESO DE HOY</small><h1 id="percent">0%</h1><div class="progress"><span id="bar"></span></div><small id="summary">Comienza tu día.</small></div>
  <h2>Mis hábitos</h2><div id="allList"></div>
- <button class="primary" onclick="openForm()">＋ Agregar hábito</button>
+ <button class="primary" id="addHabitBtn" type="button" onclick="openForm();return false">＋ Agregar hábito</button>
 </section>
 
 
@@ -405,19 +405,28 @@ function streak(h){
 function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');let tabs=[...document.querySelectorAll('nav button')];tabs.forEach(x=>x.classList.toggle('active',x.dataset.tab===id));let index=tabs.findIndex(x=>x.dataset.tab===id);if(index>=0)document.querySelector('nav').style.setProperty('--nav-index',(index*100)+'%');render()}
 function toggleQuantity(){$('quantityFields').style.display=$('type').value==='quantity'?'block':'none'}
 function openForm(id=null){
- editing=id;let h=data.habits.find(x=>x.id===id);
- $('formTitle').textContent=h?'Editar hábito':'Nuevo hábito';$('name').value=h?.name||'';$('category').value=h?.category||'Personal';$('type').value=h?.type||'yesno';$('goal').value=h?.goal||20;$('unit').value=h?.unit||'';$('reminder').value=h?.reminder||'';
- // Restablecer la frecuencia al editar o crear.
- document.querySelectorAll('.days input').forEach(x=>x.checked=h?h.days.includes(Number(x.value)):true);
- toggleQuantity();show('formSection');
+ try{
+  editing=id;let h=id?data.habits.find(x=>x.id===id):null;
+  $('formTitle').textContent=h?'Editar hábito':'Nuevo hábito';
+  $('name').value=h?.name||'';$('category').value=h?.category||'Personal';$('type').value=h?.type||'yesno';$('goal').value=h?.goal||20;$('unit').value=h?.unit||'';$('reminder').value=h?.reminder||'';
+  document.querySelectorAll('.days input').forEach(x=>x.checked=false);
+  document.querySelectorAll('.days input').forEach(x=>x.checked=h?Array.isArray(h.days)&&h.days.includes(Number(x.value)):true);
+  toggleQuantity();
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  $('formSection').classList.add('active');
+  $('name').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+ }catch(error){console.error('No se pudo abrir el formulario de hábitos:',error);alert('No se pudo abrir el formulario. Intenta nuevamente.')}
 }
 function saveHabit(){
  let name=$('name').value.trim(),days=[...document.querySelectorAll('.days input:checked')].map(x=>Number(x.value));
- if(!name){alert('Escribe el nombre del hábito.');return}if(!days.length){alert('Selecciona al menos un día.');return}
+ if(!name){alert('Escribe el nombre del hábito.');$('name').focus();return}
+ if(!days.length){alert('Selecciona al menos un día.');return}
  let previous=editing?data.habits.find(x=>x.id===editing):null;
- let h={id:editing||String(Date.now()),name,category:$('category').value,type:$('type').value,goal:Math.max(1,Number($('goal').value)||1),unit:$('unit').value.trim(),reminder:$('reminder').value,days,active:true,createdAt:previous?.createdAt||today()};
- if(editing)data.habits=data.habits.map(x=>x.id===editing?h:x);else data.habits.push(h);
- save();show('home');
+ let h={id:editing||('h'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),name,category:$('category').value,type:$('type').value,goal:Math.max(1,Number($('goal').value)||1),unit:$('unit').value.trim(),reminder:$('reminder').value,days,active:true,createdAt:previous?.createdAt||today()};
+ if(editing&&previous)data.habits=data.habits.map(x=>x.id===editing?h:x);else data.habits.push(h);
+ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(error){alert('No se pudo guardar el hábito en este dispositivo. Tus datos anteriores no se han eliminado.');return}
+ editing=null;expandedHabit=null;show('home');
 }
 function removeHabit(id){if(!confirm('¿Eliminar este hábito? Sus registros históricos se conservarán.'))return;data.habits=data.habits.filter(x=>x.id!==id);save()}
 function update(h){
