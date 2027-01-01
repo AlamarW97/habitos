@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <title>Hábitos</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--text:#f2f8f6;--muted:#93aaa4;--mint:#b7a4ff;--orange:#ffbd75;--line:rgba(255,255,255,.14)}
+:root{color-scheme:dark;--bg:#000;--text:#f2f8f6;--muted:#93aaa4;--mint:#c5e86c;--orange:#ffbd75;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);padding:calc(env(safe-area-inset-top) + 18px) 18px calc(110px + env(safe-area-inset-bottom));background:radial-gradient(circle at 90% 0,color-mix(in srgb,var(--mint) 16%,transparent),transparent 45%) fixed,#000}
@@ -32,7 +32,7 @@ button,input,select{font:inherit;color:var(--text)}button{cursor:pointer}
 .wide{width:100%;margin-top:6px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .empty{text-align:center;color:var(--muted);padding:26px 0}
-.quote{margin:30px 4px 0;color:var(--muted);font-size:14px;line-height:1.5;text-align:center}
+.quote{margin:22px 4px 20px;font-size:21px;line-height:1.35;font-weight:600}
 label{display:block;font-size:13px;color:var(--muted)}
 input,select{display:block;width:100%;min-width:0;padding:12px;margin:6px 0 16px;border-radius:13px;border:1px solid var(--line);background:#111114;font-size:16px}
 .days{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.days label{display:flex;gap:5px;align-items:center}.days input{width:auto;margin:0;accent-color:var(--mint)}
@@ -46,10 +46,22 @@ input,select{display:block;width:100%;min-width:0;padding:12px;margin:6px 0 16px
 .cal .planned{background:rgba(255,255,255,.08)}
 .cal .off{opacity:.4}
 .cal .today{outline:2px solid #fff}
-nav{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:360px;margin:auto;display:flex;border-radius:30px;padding:6px;background-color:rgba(20,20,24,.6)}
-nav button{flex:1;border:0;background:none;border-radius:24px;padding:12px 0;display:grid;place-items:center;color:var(--muted)}
-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button.active{background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;border-radius:30px;padding:5px;background-color:rgba(20,20,24,.6)}
+nav i{position:absolute;top:5px;left:5px;width:60px;height:48px;border-radius:24px;background:color-mix(in srgb,var(--mint) 18%,transparent);transform:translateX(calc(var(--i,0)*100%));transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+nav button{position:relative;width:60px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--muted);transition:color .35s;-webkit-tap-highlight-color:transparent}
+nav button.active{color:var(--mint)}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){nav i,nav button{transition:none}}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--mint);background:color-mix(in srgb,var(--mint) 13%,transparent)}
+#cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+#cats button{display:grid;justify-items:center;gap:6px;padding:12px 2px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--muted);font-size:11px}
+#cats button.on{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,transparent)}
+.total{color:var(--mint);font-size:20px;font-weight:700}.total strong{font-size:44px}.total .ic{width:32px;height:32px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:14px}
+.week b{width:30px;height:30px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.week .done-day{background:var(--mint);color:#08080a}.week .missed{background:none;border:1px solid var(--orange)}.week .off{opacity:.35}.week .today{outline:2px solid #fff}
+button{transition:transform .15s}.btn:active,.done:active,#cats button:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -57,13 +69,12 @@ nav button.active{background:color-mix(in srgb,var(--mint) 18%,transparent);colo
 <header><h1>Hábitos</h1><small id="today"></small></header>
 
 <section id="home" class="section active">
+ <p class="quote" id="quote"></p>
  <div class="glass"><small>Progreso de hoy</small><span class="big" id="percent">0%</span><div class="progress"><span id="bar"></span></div><small id="summary"></small></div>
+ <div class="glass" id="streakCard"></div>
  <h2>Mis hábitos</h2><div id="allList"></div>
  <button class="btn primary wide" type="button" onclick="openForm()">＋ Agregar hábito</button>
- <p class="quote" id="quote"></p>
 </section>
-
-<section id="detail" class="section"><button class="btn" onclick="show('stats')">← Volver</button><div id="detailContent"></div></section>
 
 <section id="calendar" class="section">
  <h2>Calendario</h2>
@@ -81,7 +92,7 @@ nav button.active{background:color-mix(in srgb,var(--mint) 18%,transparent);colo
  <h2 id="formTitle">Nuevo hábito</h2>
  <div class="glass">
   <label for="name">Nombre</label><input id="name" placeholder="Ej. Leer 20 minutos">
-  <label for="category">Categoría</label><select id="category"><option>Fitness</option><option>Salud</option><option>Descanso</option><option>Desarrollo</option><option>Productividad</option><option>Personal</option></select>
+  <label>Categoría</label><input id="category" type="hidden"><div id="cats"></div>
   <label for="type">Seguimiento</label><select id="type" onchange="toggleQuantity()"><option value="yesno">Sí / No</option><option value="quantity">Por cantidad</option></select>
   <div id="quantityFields" hidden><label for="goal">Objetivo diario</label><input id="goal" type="number" min="1"><label for="unit">Unidad</label><input id="unit" placeholder="Minutos, litros, páginas..."></div>
   <label>Días</label><div class="days" id="days"></div>
@@ -91,7 +102,8 @@ nav button.active{background:color-mix(in srgb,var(--mint) 18%,transparent);colo
 </main>
 
 <nav>
- <button class="active" data-tab="home" onclick="show('home')" aria-label="Hábitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+ <i aria-hidden="true"></i>
+ <button class="active" data-tab="home" onclick="show('home')" aria-label="Hábitos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></button>
  <button data-tab="calendar" onclick="show('calendar')" aria-label="Calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></button>
  <button data-tab="stats" onclick="show('stats')" aria-label="Estadísticas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-5M13 16V7M18 16v-9"/></svg></button>
 </nav>
@@ -104,13 +116,31 @@ try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 data=data||{};
 if(!Array.isArray(data.habits))data.habits=[];
 if(!data.logs||typeof data.logs!=='object')data.logs={};
-let editing=null,expanded=null,selected=null,calId=null,month=new Date();month.setDate(1);
+let editing=null,expanded=null,calId=null,month=new Date();month.setDate(1);
 
 const NAMES=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-const ICONS={Fitness:'🏋️',Salud:'💧',Descanso:'🌙',Desarrollo:'📚',Productividad:'🎯',Personal:'✨'};
+const ICONS={'Fitness':'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12','Salud':'M12 20S3 15 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 11-9 11z','Descanso':'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z','Desarrollo':'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14','Productividad':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01','Personal':'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0','Alimentación':'M12 8C8 5 4 8 4 12c0 5 4 10 8 8 4 2 8-3 8-8 0-4-4-7-8-4zM12 8c0-3 1-4 3-5','Hidratación':'M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z','Mente':'M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8','Finanzas':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-1-2-6-2-6 .5S15 12 15 14.500s-5 2.500-6 .5M12 6v12','Hogar':'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6','Social':'M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6','Creatividad':'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4'};
+const svg=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const ico=c=>svg(ICONS[c]||ICONS.Personal);
+const FLAME=svg('M12 3c1 5 7 6 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 2-2 0-5 2-9z');
+$('cats').innerHTML=Object.keys(ICONS).map(c=>`<button type="button" data-c="${c}" onclick="pick('${c}')">${ico(c)}<span>${c}</span></button>`).join('');
+function pick(c){$('category').value=c;document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function pop(el){if(el&&!calm.matches)el.animate([{transform:'scale(1)'},{transform:'scale(.82)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}
+document.addEventListener('click',e=>{const b=e.target.closest('nav button,#cats button');if(b)pop(b.querySelector('svg'))});
+
+function overall(){
+ const hs=active(),d=today();
+ const state=x=>{const due=hs.filter(h=>startOf(h)<=x&&scheduled(h,x));return !due.length?'off':due.every(h=>complete(h,x))?'done-day':x<d?'missed':'planned'};
+ let run=0;
+ for(let x=hs.map(startOf).sort()[0]||d;x<=d;x=shift(x,1)){const st=state(x);if(st==='done-day')run++;else if(st==='missed')run=0}
+ const monday=shift(d,-((noon(d).getDay()+6)%7));
+ const week=['L','M','X','J','V','S','D'].map((n,i)=>{const x=shift(monday,i),st=state(x);return `<div><small>${n}</small><b class="${st}${x===d?' today':''}">${st==='done-day'?'✓':''}</b></div>`}).join('');
+ $('streakCard').innerHTML=`<div class="total">${FLAME}<strong>${run}</strong> ${run===1?'día':'días'}</div><small>${state(d)==='done-day'?'¡Día cumplido!':'Completa tus hábitos de hoy para sumar.'}</small><div class="week">${week}</div>`;
+}
 $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}">${NAMES[d]}</label>`).join('');
 
-const quotes=['La motivación te ayuda a comenzar. La disciplina te mantiene avanzando.','No negocies con tus objetivos por un momento de comodidad.','Haz lo que dijiste que harías, incluso cuando nadie te esté mirando.','Tu futuro se construye con las decisiones que tomas hoy.','No todos los días tendrás ganas. Hazlo de todos modos.','La constancia convierte el esfuerzo en resultados.','La disciplina es elegir lo que más quieres por encima de lo que quieres ahora.','No necesitas un día perfecto. Necesitas cumplir con lo que te toca hoy.','Cada promesa que te cumples fortalece la confianza en ti.','Avanza aunque sea poco. Lo importante es no abandonar el camino.','Tus hábitos hablan por ti cuando las palabras se quedan cortas.','Hazlo por la persona en la que te estás convirtiendo.','La comodidad de hoy no debe costarte el objetivo de mañana.','El progreso no siempre se nota, pero cada esfuerzo cuenta.','Sé constante incluso cuando los resultados todavía no se ven.','No esperes sentirte preparado. Empieza y construye el impulso.','La disciplina transforma las intenciones en acciones.','Un mal día no borra tu avance. Retoma el compromiso.','Tu única competencia es la persona que eras ayer.','Cumple lo pequeño hoy para poder alcanzar lo grande mañana.','No dependas de las ganas: construye una rutina que te sostenga.','La fuerza de voluntad crece cada vez que eliges continuar.','Haz que tus acciones estén a la altura de tus objetivos.','No abandones porque hoy sea difícil. Recuerda por qué empezaste.','La constancia es hacer lo necesario, una y otra vez.','Cada día tienes otra oportunidad para demostrarte de qué eres capaz.','Los resultados llegan después de repetir las buenas decisiones.','No busques excusas que te alejen de la vida que quieres construir.','La disciplina también es descansar y volver a cumplir mañana.','Termina el día orgulloso de haber respetado tu compromiso.'];
+const quotes=['Ocúpate de lo que depende de ti y suelta lo demás.','No discutas cómo ser disciplinado. Selo hoy.','El obstáculo de hoy puede ser tu entrenamiento.','Eres dueño de tu respuesta, no de todo lo que ocurre.','Haz bien la tarea que tienes delante.','No necesitas ganas para actuar con intención.','Quien se gobierna a sí mismo ya ha ganado mucho.','Empieza con lo que tienes, donde estás.','La calma también se practica.','No aplaces la persona que quieres ser.','Un tropiezo es un hecho. Rendirte es una decisión.','Mide tu avance por tus actos, no por tus promesas.','Lo difícil te muestra qué necesitas entrenar.','Vive este día con atención; es el que tienes.','Desea menos distracciones y más propósito.','La constancia no hace ruido.','Antes de reaccionar, respira y elige.','Acepta lo que pasó y decide qué harás ahora.','El carácter se forma en los actos pequeños.','No busques aplausos para hacer lo correcto.','La comodidad es buena invitada y mala guía.','Vuelve a empezar sin castigarte.','Tu tiempo es limitado. Dáselo a lo que importa.','Soporta la incomodidad que te acerca a tu propósito.','La libertad también es saber decirte que no.','Haz tu parte; el resultado llegará como pueda.','Un paso consciente vale más que un plan perfecto.','Descansa con intención y regresa con firmeza.','Agradece lo que tienes mientras trabajas por lo que buscas.','Al final del día, revisa tus actos con honestidad.'];
 
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
@@ -145,6 +175,8 @@ function persist(){
 function show(id){
  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ const i=['home','calendar','stats'].indexOf(id);
+ if(i>=0)document.querySelector('nav').style.setProperty('--i',i);
  render();window.scrollTo(0,0);
 }
 function toggleQuantity(){$('quantityFields').hidden=$('type').value!=='quantity'}
@@ -152,7 +184,7 @@ function openForm(id=null){
  editing=id;const h=find(id);
  $('formTitle').textContent=h?'Editar hábito':'Nuevo hábito';
  $('name').value=h?.name||'';
- $('category').value=h?.category||'Personal';
+ pick(h?.category||'Personal');
  $('type').value=h?.type||'yesno';
  $('goal').value=h?.goal||20;
  $('unit').value=h?.unit||'';
@@ -184,9 +216,10 @@ function mark(id){
   v=Number(n);
  }
  data.logs[d]={...data.logs[d],[id]:v};persist();render();
+ pop(document.querySelector(`[data-m="${id}"]`));
 }
 function expand(id){expanded=expanded===id?null:id;render()}
-function detail(id){selected=id;show('detail')}
+function seeCalendar(id){calId=id;month=new Date();month.setDate(1);show('calendar')}
 function changeMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);render()}
 function changeHabit(n){
  const hs=active();if(!hs.length)return;
@@ -215,23 +248,21 @@ function render(){
  $('percent').textContent=pct+'%';$('bar').style.width=pct+'%';
  $('summary').textContent=due.length?done+' de '+due.length+' completados':'No tienes hábitos programados para hoy.';
 
+ overall();
  $('allList').innerHTML=hs.map(h=>{
   const control=!scheduled(h,d)?'<small>Descanso</small>':h.type==='yesno'
-   ?`<button class="done ${complete(h,d)?'checked':''}" aria-label="Marcar ${esc(h.name)}" onclick="mark('${h.id}')">✓</button>`
+   ?`<button class="done ${complete(h,d)?'checked':''}" aria-label="Marcar ${esc(h.name)}" data-m="${h.id}" onclick="mark('${h.id}')">✓</button>`
    :`<button class="btn" onclick="mark('${h.id}')">${esc(value(h,d))} / ${esc(h.goal)}</button>`;
-  return `<div class="glass"><div class="habit"><div class="main" onclick="expand('${h.id}')"><span class="icon">${ICONS[h.category]||'✨'}</span><div><strong>${esc(h.name)}</strong><small>${esc(desc(h))}</small></div></div><span class="streak">🔥 ${stats(h).current}</span>${control}</div>${expanded===h.id?`<div class="actions"><button class="btn" onclick="openForm('${h.id}')">Editar</button><button class="btn" onclick="removeHabit('${h.id}')">Eliminar</button></div>`:''}</div>`;
+  return `<div class="glass"><div class="habit"><div class="main" onclick="expand('${h.id}')"><span class="icon">${ico(h.category)}</span><div><strong>${esc(h.name)}</strong><small>${esc(desc(h))}</small></div></div><span class="streak">${FLAME} ${stats(h).current}</span>${control}</div>${expanded===h.id?`<div class="actions"><button class="btn" onclick="openForm('${h.id}')">Editar</button><button class="btn" onclick="removeHabit('${h.id}')">Eliminar</button></div>`:''}</div>`;
  }).join('')||'<p class="empty">Agrega tu primer hábito.</p>';
 
- $('habitStats').innerHTML=hs.map(h=>{const s=stats(h);return `<div class="glass"><div class="habit"><div class="main" onclick="detail('${h.id}')"><span class="icon">${ICONS[h.category]||'✨'}</span><div><strong>${esc(h.name)}</strong><small>${s.rate}% de cumplimiento · Ver detalle</small></div></div><span class="streak">🔥 ${s.current}</span></div><div class="progress"><span style="width:${s.rate}%"></span></div></div>`}).join('')||'<p class="empty">Todavía no hay estadísticas.</p>';
+ $('habitStats').innerHTML=hs.map(h=>{const s=stats(h);return `<div class="glass"><div class="habit"><div class="main"><span class="icon">${ico(h.category)}</span><div><strong>${esc(h.name)}</strong><small>${s.rate}% de cumplimiento · ${s.done} de ${s.total} días</small><small>Mejor racha: ${s.best}</small></div></div><span class="streak">${FLAME} ${s.current}</span></div><div class="progress"><span style="width:${s.rate}%"></span></div><button class="btn" onclick="seeCalendar('${h.id}')">Ver calendario</button></div>`}).join('')||'<p class="empty">Todavía no hay estadísticas.</p>';
 
  if(!find(calId))calId=hs[0]?.id;
  const c=find(calId);
  $('calHabit').textContent=c?c.name:'Sin hábitos';
  $('calMonth').textContent=monthName();
  $('calGrid').innerHTML=c?calendar(c):'';
-
- const h=find(selected);
- if(h){const s=stats(h);$('detailContent').innerHTML=`<h2>${esc(h.name)}</h2><p class="muted">${esc(desc(h))} · ${h.days.map(x=>NAMES[x]).join(', ')}</p><div class="grid">${[['Racha actual',s.current],['Mejor racha',s.best],['Completados',s.done+' / '+s.total],['Cumplimiento',s.rate+'%']].map(x=>`<div class="glass"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('')}</div><h2>${monthName()}</h2><div class="glass">${calendar(h)}</div>`}
 }
 
 function backup(){
