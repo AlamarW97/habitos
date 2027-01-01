@@ -240,17 +240,48 @@ nav.nav-clean button.active svg{transform:scale(1.08);filter:drop-shadow(0 0 5px
 .quote-signoff{font-size:11px;color:#A7B6CA}
 @media(max-width:360px){.daily-quote{padding:15px 16px}.quote-text{font-size:16px}}
 
+
+
+/* Dirección visual renovada: cristal oscuro, profundidad y acento turquesa */
+:root{--bg:#030506;--line:rgba(218,239,245,.13);--muted:#9AA8B2}
+html,body{background:#030506!important}
+body{background:radial-gradient(ellipse at 88% 4%,rgba(32,91,94,.16),transparent 34%),radial-gradient(ellipse at 4% 46%,rgba(21,75,78,.10),transparent 38%),linear-gradient(155deg,#070A0C 0%,#030506 58%,#070A0C 100%)!important;color:#F3F7F7}
+body:before{background:radial-gradient(circle,rgba(35,177,157,.13),transparent 70%);opacity:.7}
+body:after{background:radial-gradient(circle,rgba(50,133,161,.10),transparent 70%);opacity:.65}
+.glass,.stat,.habit-stat{background:linear-gradient(140deg,rgba(255,255,255,.105),rgba(255,255,255,.018) 42%,rgba(66,205,190,.035) 78%),rgba(8,14,16,.30)!important;border:1px solid rgba(218,239,245,.15);border-top-color:rgba(255,255,255,.36);box-shadow:inset 0 1px 1px rgba(255,255,255,.19),inset 0 -1px 0 rgba(255,255,255,.035),0 18px 42px rgba(0,0,0,.40),0 0 22px rgba(47,184,169,.035);-webkit-backdrop-filter:blur(30px) saturate(185%);backdrop-filter:blur(30px) saturate(185%)}
+.glass:before{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.012) 48%,transparent)}
+.primary{background:linear-gradient(135deg,#20BFA2,#087C70);border-color:rgba(146,255,226,.40);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(9,151,126,.20)}
+.progress span{background:linear-gradient(90deg,#16B99B,#53E5CA);box-shadow:0 0 13px rgba(53,220,190,.30)}
+button.done.checked{background:linear-gradient(135deg,#32D9B4,#078D78);border-color:rgba(194,255,239,.55);box-shadow:0 5px 16px rgba(20,177,145,.24),inset 0 1px 0 rgba(255,255,255,.28)}
+.back{color:#63E2C5}
+nav.nav-clean .nav-indicator{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 55%,rgba(55,220,190,.14)),rgba(20,75,68,.22);border-color:rgba(210,255,245,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 4px 18px rgba(30,190,160,.10)}
+nav.nav-clean button.active{color:#63E2C5;text-shadow:0 0 13px rgba(67,221,190,.34)}
+.hicon{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025)),rgba(8,35,32,.25);border-color:rgba(195,245,232,.16)}
+.streak{color:#9BEBD8;border-color:rgba(95,220,190,.22)}
+.calendar-day.done{background:linear-gradient(145deg,#50E7C5,#16B99B);color:#031411;border-color:rgba(220,255,247,.78);box-shadow:0 0 14px rgba(39,201,168,.34),inset 0 1px 0 rgba(255,255,255,.55)}
+.calendar-day.missed{background:rgba(255,174,92,.12);border-color:rgba(255,190,115,.35);color:#FFD19A}
+.daily-quote{position:relative;margin:3px 0 25px;padding:13px 2px 17px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.daily-quote:before{content:none}
+.quote-kicker{display:flex;align-items:center;gap:10px;justify-content:flex-start;color:#69DCC3;font-size:10px;font-weight:750;letter-spacing:1.8px}
+.quote-kicker span:last-child{margin-left:auto;font-size:19px;color:#8CEBD8;text-shadow:0 0 15px rgba(67,221,190,.38)}
+.quote-text{font-size:clamp(23px,6.2vw,29px);line-height:1.22;font-weight:650;letter-spacing:-.85px;margin:17px 0 16px;max-width:540px;color:#F4F8F7;text-wrap:pretty}
+.quote-rule{height:2px;width:38px;border-radius:4px;background:linear-gradient(90deg,#50E7C5,rgba(80,231,197,.12));box-shadow:0 0 12px rgba(67,221,190,.35);margin:0 0 12px}
+.quote-signoff{font-size:9px;letter-spacing:1.05px;color:#84969A;font-weight:650}
+header{padding-bottom:24px}
+@media(max-width:360px){.quote-text{font-size:22px}.daily-quote{margin-bottom:21px}}
+
 </style>
 </head>
 <body>
 <header><div><h1>Hábitos.</h1><small id="today"></small></div><div aria-hidden="true" style="font-size:25px">◉</div></header>
 
 <section id="home" class="section active">
- <div class="glass card daily-quote" aria-live="polite">
-  <div class="quote-kicker"><span>MENTALIDAD DEL DÍA</span><span aria-hidden="true">✦</span></div>
+ <section class="daily-quote" aria-live="polite">
+  <div class="quote-kicker"><span>FRASE DEL DÍA</span><span aria-hidden="true">✦</span></div>
   <p id="dailyQuoteText" class="quote-text"></p>
-  <small class="quote-signoff">Un día a la vez. Mantén el compromiso.</small>
- </div>
+  <div class="quote-rule" aria-hidden="true"></div>
+  <small class="quote-signoff">UN DÍA A LA VEZ. MANTÉN EL COMPROMISO.</small>
+ </section>
  <div class="glass card"><small>PROGRESO DE HOY</small><h1 id="percent">0%</h1><div class="progress"><span id="bar"></span></div><small id="summary">Comienza tu día.</small></div>
  <h2>Mis hábitos de hoy</h2><div id="todayList"></div>
  <button class="primary" onclick="openForm()">＋ Agregar hábito</button>
