@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
 <title>Hábitos</title>
 <style>
 :root{color-scheme:dark;--bg:#000;--text:#f2f8f6;--muted:#93aaa4;--mint:#c5e86c;--orange:#ffbd75;--line:rgba(255,255,255,.14)}
@@ -62,11 +65,18 @@ nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .week b{width:30px;height:30px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
 .week .done-day{background:var(--mint);color:#08080a}.week .missed{background:none;border:1px solid var(--orange)}.week .off{opacity:.35}.week .today{outline:2px solid #fff}
 button{transition:transform .15s}.btn:active,.done:active,#cats button:active{transform:scale(.94)}
+.cal [role=button]{cursor:pointer}
+.cal .before{border:1px dashed var(--line);color:var(--muted)}
+.section.active{animation:enter .35s ease-out}.reveal{animation:enter .3s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+.btn:active,.done:active,.main:active,#cats button:active,nav button:active,.cal [role=button]:active{transform:scale(.88)}
+.main{transition:transform .15s}
+@media(prefers-reduced-motion:reduce){.section.active,.reveal{animation:none}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Hábitos</h1><small id="today"></small></header>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="min-width:0;overflow-wrap:anywhere"><h1 id="hello">Hábitos</h1><small id="today"></small></div><button class="btn" aria-label="Ajustes" onclick="show('settings')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
 
 <section id="home" class="section active">
  <p class="quote" id="quote"></p>
@@ -84,8 +94,16 @@ button{transition:transform .15s}.btn:active,.done:active,#cats button:active{tr
 
 <section id="stats" class="section">
  <h2>Estadísticas</h2><div id="habitStats"></div>
+</section>
+
+<section id="settings" class="section">
+ <h2>Ajustes</h2>
+ <div class="glass"><label for="userName">Tu nombre</label><input id="userName" maxlength="30" oninput="setting('name',this.value)">
+ <label>Color de acento</label><div class="actions" id="colors" style="margin:8px 0 16px"></div>
+ <label style="display:flex;justify-content:space-between;align-items:center">Mostrar frase del día<input type="checkbox" id="showQuote" style="width:22px;margin:0" onchange="setting('quote',this.checked)"></label></div>
  <h2>Mis datos</h2>
  <div class="glass"><div class="actions" style="margin:0"><button class="btn primary" onclick="backup()">Exportar respaldo</button><button class="btn" onclick="$('file').click()">Importar respaldo</button></div><input id="file" type="file" accept=".json,application/json" hidden onchange="restore(this)"></div>
+ <button class="btn wide" style="color:#ff8a80" onclick="wipe()">Borrar todos los datos</button>
 </section>
 
 <section id="formSection" class="section">
@@ -126,8 +144,9 @@ const FLAME=svg('M12 3c1 5 7 6 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 2-2 0
 $('cats').innerHTML=Object.keys(ICONS).map(c=>`<button type="button" data-c="${c}" onclick="pick('${c}')">${ico(c)}<span>${c}</span></button>`).join('');
 function pick(c){$('category').value=c;document.querySelectorAll('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-function pop(el){if(el&&!calm.matches)el.animate([{transform:'scale(1)'},{transform:'scale(.82)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}
-document.addEventListener('click',e=>{const b=e.target.closest('nav button,#cats button');if(b)pop(b.querySelector('svg'))});
+function pop(el){if(el&&!calm.matches)el.animate([{transform:'scale(.8)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out',composite:'add'})}
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button,.main');if(b&&b.isConnected)pop(b.querySelector('svg')||b)});
 
 function overall(){
  const hs=active(),d=today();
@@ -149,10 +168,14 @@ const shift=(s,n)=>{const d=noon(s);d.setDate(d.getDate()+n);return iso(d)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const find=id=>data.habits.find(h=>h.id===id);
 const active=()=>data.habits.filter(h=>h.active!==false);
-const scheduled=(h,d)=>Array.isArray(h.days)&&h.days.includes(noon(d).getDay());
+const paused=(h,d)=>(h.pauses||[]).some(p=>d>=p.from&&(!p.to||d<p.to));
+const scheduled=(h,d)=>!paused(h,d)&&Array.isArray(h.days)&&h.days.includes(noon(d).getDay());
 const value=(h,d)=>data.logs[d]?.[h.id]??0;
 const complete=(h,d)=>h.type==='yesno'?!!value(h,d):Number(value(h,d))>=Number(h.goal);
-const startOf=h=>h.createdAt||Object.keys(data.logs).filter(d=>h.id in data.logs[d]).sort()[0]||today();
+const startOf=h=>{
+ const keys=Object.keys(data.logs).filter(d=>h.id in data.logs[d]).sort(),first=keys.find(d=>data.logs[d][h.id]),c=h.createdAt||keys[0];
+ return first&&(!c||first<c)?first:c||today();
+};
 const desc=h=>h.type==='yesno'?h.category:h.category+' · '+h.goal+' '+(h.unit||'');
 
 function stats(h){
@@ -167,6 +190,28 @@ function stats(h){
  return {total,done,best,current:run,rate:total?Math.round(done/total*100):0};
 }
 
+const COLORS={Lima:'#c5e86c',Lila:'#b7a4ff',Azul:'#6cb8ff',Coral:'#ff8a80',Blanco:'#f2f2f4'};
+const prefs=()=>data.settings||(data.settings={});
+function setting(k,v){prefs()[k]=v;persist();render()}
+function applyPrefs(){
+ const p=prefs(),color=p.color||COLORS.Lima,name=(p.name||'').trim();
+ document.documentElement.style.setProperty('--mint',color);
+ $('hello').textContent=name?'Hola, '+name:'Hábitos';
+ if(document.activeElement!==$('userName'))$('userName').value=p.name||'';
+ $('showQuote').checked=p.quote!==false;$('quote').hidden=p.quote===false;
+ $('colors').innerHTML=Object.entries(COLORS).map(([n,c])=>`<button class="btn" style="color:${c};${c===color?'border-color:'+c:''}" onclick="setting('color','${c}')">● ${n}</button>`).join('');
+}
+function pause(id){
+ const h=find(id),d=today();
+ if(paused(h,d))h.pauses=h.pauses.map(p=>p.to?p:{...p,to:d});
+ else h.pauses=[...(h.pauses||[]),{from:d}];
+ persist();render();
+}
+function wipe(){
+ if(!confirm('¿Borrar todos tus hábitos, registros y ajustes? No se puede deshacer.'))return;
+ data={habits:[],logs:{},settings:{}};calId=null;persist();show('home');
+}
+
 function persist(){
  try{localStorage.setItem(KEY,JSON.stringify(data));return true}
  catch(e){alert('No se pudo guardar en este dispositivo.');return false}
@@ -177,6 +222,7 @@ function show(id){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
  const i=['home','calendar','stats'].indexOf(id);
  if(i>=0)document.querySelector('nav').style.setProperty('--i',i);
+ document.querySelector('nav i').style.opacity=i<0?0:1;
  render();window.scrollTo(0,0);
 }
 function toggleQuantity(){$('quantityFields').hidden=$('type').value!=='quantity'}
@@ -206,8 +252,8 @@ function removeHabit(id){
  if(!confirm('¿Eliminar este hábito? Sus registros se conservarán.'))return;
  data.habits=data.habits.filter(h=>h.id!==id);persist();render();
 }
-function mark(id){
- const h=find(id),d=today();let v=value(h,d);
+function mark(id,d=today()){
+ const h=find(id);let v=value(h,d);
  if(h.type==='yesno')v=v?0:1;
  else{
   const n=prompt('¿Cuánto registraste? ('+(h.unit||'')+')',v);
@@ -217,8 +263,11 @@ function mark(id){
  }
  data.logs[d]={...data.logs[d],[id]:v};persist();render();
  pop(document.querySelector(`[data-m="${id}"]`));
+ pop(document.querySelector(`[data-day="${d}"]`));
 }
 function expand(id){expanded=expanded===id?null:id;render()}
+let openId=null;
+function openStat(id){openId=openId===id?null:id;render()}
 function seeCalendar(id){calId=id;month=new Date();month.setDate(1);show('calendar')}
 function changeMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);render()}
 function changeHabit(n){
@@ -233,14 +282,15 @@ function calendar(h){
  let out=['L','M','X','J','V','S','D'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div></div>'.repeat((month.getDay()+6)%7);
  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
   const d=iso(new Date(y,m,i));
-  let c='off';
-  if(d>=startOf(h)&&scheduled(h,d))c=complete(h,d)?'done-day':d<today()?'missed':'planned';
-  out+=`<div class="${c} ${d===today()?'today':''}">${i}</div>`;
+  const c=!scheduled(h,d)?'off':complete(h,d)?'done-day':d<startOf(h)?'before':d<today()?'missed':'planned';
+  const edit=d<=today()&&c!=='off';
+  out+=`<div data-day="${d}" class="${c} ${d===today()?'today':''}" ${edit?`role="button" onclick="mark('${h.id}','${d}')"`:''}>${i}</div>`;
  }
- return `<div class="cal">${out}</div><p><small>Color: realizado · Naranja: no realizado · Gris: pendiente</small></p>`;
+ return `<div class="cal">${out}</div><p><small>Color: realizado · Naranja: no realizado · Gris: pendiente<br>Toca un día para corregir su registro.</small></p>`;
 }
 
 function render(){
+ applyPrefs();
  const hs=active(),d=today(),due=hs.filter(h=>scheduled(h,d)),done=due.filter(h=>complete(h,d)).length,pct=due.length?Math.round(done/due.length*100):0;
  const date=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
  $('today').textContent=date.charAt(0).toUpperCase()+date.slice(1);
@@ -250,13 +300,13 @@ function render(){
 
  overall();
  $('allList').innerHTML=hs.map(h=>{
-  const control=!scheduled(h,d)?'<small>Descanso</small>':h.type==='yesno'
+  const control=!scheduled(h,d)?`<small>${paused(h,d)?'En pausa':'Descanso'}</small>`:h.type==='yesno'
    ?`<button class="done ${complete(h,d)?'checked':''}" aria-label="Marcar ${esc(h.name)}" data-m="${h.id}" onclick="mark('${h.id}')">✓</button>`
    :`<button class="btn" onclick="mark('${h.id}')">${esc(value(h,d))} / ${esc(h.goal)}</button>`;
-  return `<div class="glass"><div class="habit"><div class="main" onclick="expand('${h.id}')"><span class="icon">${ico(h.category)}</span><div><strong>${esc(h.name)}</strong><small>${esc(desc(h))}</small></div></div><span class="streak">${FLAME} ${stats(h).current}</span>${control}</div>${expanded===h.id?`<div class="actions"><button class="btn" onclick="openForm('${h.id}')">Editar</button><button class="btn" onclick="removeHabit('${h.id}')">Eliminar</button></div>`:''}</div>`;
+  return `<div class="glass"><div class="habit"><div class="main" onclick="expand('${h.id}')"><span class="icon">${ico(h.category)}</span><div><strong>${esc(h.name)}</strong><small>${esc(desc(h))}</small></div></div><span class="streak">${FLAME} ${stats(h).current}</span>${control}</div>${expanded===h.id?`<div class="actions reveal"><button class="btn" onclick="openForm('${h.id}')">Editar</button><button class="btn" onclick="pause('${h.id}')">${paused(h,d)?'Reanudar':'Pausar'}</button><button class="btn" onclick="removeHabit('${h.id}')">Eliminar</button></div>`:''}</div>`;
  }).join('')||'<p class="empty">Agrega tu primer hábito.</p>';
 
- $('habitStats').innerHTML=hs.map(h=>{const s=stats(h);return `<div class="glass"><div class="habit"><div class="main"><span class="icon">${ico(h.category)}</span><div><strong>${esc(h.name)}</strong><small>${s.rate}% de cumplimiento · ${s.done} de ${s.total} días</small><small>Mejor racha: ${s.best}</small></div></div><span class="streak">${FLAME} ${s.current}</span></div><div class="progress"><span style="width:${s.rate}%"></span></div><button class="btn" onclick="seeCalendar('${h.id}')">Ver calendario</button></div>`}).join('')||'<p class="empty">Todavía no hay estadísticas.</p>';
+ $('habitStats').innerHTML=hs.map(h=>{const s=stats(h);return `<div class="glass"><div class="habit"><div class="main" onclick="openStat('${h.id}')"><span class="icon">${ico(h.category)}</span><div><strong>${esc(h.name)}</strong><small>${s.rate}% de cumplimiento · ${s.done} de ${s.total} días</small><small>Mejor racha: ${s.best}</small></div></div><span class="streak">${FLAME} ${s.current}</span></div><div class="progress"><span style="width:${s.rate}%"></span></div>${openId===h.id?`<button class="btn reveal" onclick="seeCalendar('${h.id}')">Ver calendario</button>`:''}</div>`}).join('')||'<p class="empty">Todavía no hay estadísticas.</p>';
 
  if(!find(calId))calId=hs[0]?.id;
  const c=find(calId);
